@@ -13,11 +13,17 @@ body {
 
 #bar {
     width: 100%;
-    height: 25px;
+    min-height: 25px;
     border-width: 0;
     background-color: #222222;
     color: #dbdbdb;
     font-family: 华文楷体;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     -moz-user-select: none;
     -webkit-user-select: none;
     -ms-user-select: none;
@@ -38,12 +44,17 @@ body {
     list-style: none;
     padding: 0px;
     margin: 0px;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
 }
 
 #bar li {
-    float: left;
     height: 23px;
-    margin-top: 2px;
+    line-height: 23px;
+    margin-top: 0;
     padding: 0 10px;
     cursor: default;
 }
@@ -56,6 +67,7 @@ body {
     border: none;
     outline: none;
     padding: 2px;
+    max-width: 100%;
 }
 
 #leftTools {
@@ -63,7 +75,7 @@ body {
 }
 
 #rightTools {
-    float: right;
+    margin-left: auto;
 }
 
 #container {
@@ -75,6 +87,7 @@ body {
 #left {
     flex: 1;
     overflow: auto;
+    position: relative;
 }
 
 #in {
@@ -94,16 +107,20 @@ body {
     flex: 1;
     margin-left: 10px;
     overflow: auto;
+    position: relative;
 }
 
 .tip {
     z-index: -100;
-    width: 300px;
-    height: 300px;
+    width: 80%;
+    height: auto;
     position: absolute;
-    top: 30%;
+    top: 50%;
+    left: 50%;
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
     color: #cfcfcf;
-    font-size: 100px;
+    font-size: clamp(28px, 8vw, 100px);
     text-align: center;
     -webkit-touch-callout: none;
     -webkit-user-select: none;
@@ -113,16 +130,37 @@ body {
     user-select: none;
 }
 
-#left .tip {
-    left: 14%;
-}
-
-#right .tip {
-    right: 15%;
-}
-
 .tip p {
-    font-size: 20px;
+    font-size: clamp(12px, 3vw, 20px);
+}
+
+@media (max-width: 720px) {
+    #container {
+        -webkit-flex-direction: column;
+        flex-direction: column;
+    }
+
+    #left {
+        flex: none;
+        width: 100%;
+        height: 38vh;
+        min-height: 160px;
+    }
+
+    #right {
+        flex: none;
+        width: 100%;
+        height: 58vh;
+        min-height: 220px;
+        margin-left: 0;
+    }
+
+    #middle {
+        width: 100%;
+        height: 0;
+        border-left: none;
+        border-top: 1px dashed #999999;
+    }
 }
 
 #middle {
@@ -379,4 +417,10 @@ ul.tmpTargetzTree {
     word-break: break-all;
     max-height: 70vh;
     overflow-y: auto;
+}
+
+.modal-tip {
+    margin-top: 10px;
+    color: #888888;
+    font-size: 12px;
 }
